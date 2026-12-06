@@ -1,14 +1,14 @@
 {
   "schema": "perimetr.release-inputs.v1",
   "updater": {
-    "version": "0.5.0",
-    "sha256": null,
-    "status": "Awaiting published protocol-2 release and independently verified digest"
+    "version": "0.6.19",
+    "sha256": "ca2d994a1a4e79f8ce92f56cd580ae3e8a338b5b78c67d5f8464e066bad53512",
+    "status": "Servitor compatibility archive verified against the signed release manifest"
   },
   "pod": {
     "version": "0.1.3",
-    "sha256": null,
-    "status": "Pin the verified release executable digest before publication",
-    "public_key_sha256": null
+    "sha256": "4c34d75388975e336920da7af333c80b2641f8150ab1741bb17f13401ac98676",
+    "status": "Pod executable verified against the signed stable manifest and existing Pod trust key",
+    "public_key_sha256": "92a0edaed15be6918175a4e8a01087802fea4f5de834fc909fa456523bb1afd0"
   }
 }

@@ -27,7 +27,8 @@ def validate(lock):
 
 
 def fetch(service, version, name, expected):
-    url = f'https://github.com/psewdon1m-exocortex/{service}/releases/download/{service}-v{version}/{name}'
+    repository = 'servitor' if service == 'updater' else service
+    url = f'https://github.com/psewdon1m-exocortex/{repository}/releases/download/{service}-v{version}/{name}'
     with urlopen(Request(url, headers={'User-Agent': 'perimetr-release'}), timeout=120) as response:
         data = response.read(384 * 1024 * 1024 + 1)
     if len(data) > 384 * 1024 * 1024 or hashlib.sha256(data).hexdigest() != expected:

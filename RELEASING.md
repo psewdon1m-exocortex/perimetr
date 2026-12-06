@@ -6,12 +6,11 @@ validation. Zero, leading-zero and prerelease versions do not qualify.
 
 ## Outstanding external prerequisites
 
-`.release/dependencies.json` deliberately has unresolved SHA-256 pins. The required
-Updater protocol 2 is implemented by the inspected Updater 0.5.0 source, which was
-still marked unreleased. A published compatible bundle and independently verified
-archive digest are required, along with Pod 0.1.3 executable and public-key digests.
-The pipeline fails before staging unpinned inputs. Never fill these from arbitrary
-local binaries or accept a checksum solely because it accompanied a download.
+`.release/dependencies.json` pins the Servitor 0.6.19 protocol-2 compatibility
+archive and Pod 0.1.3 executable and public key. The archive digest was checked
+against the signed Servitor manifest. The Pod manifest and executable were
+checked with the same public key as the Pod 0.1.2 release.
+The pipeline fails before staging unpinned inputs.
 
 Configure the protected GitHub environment `perimetr-release` with required
 reviewers and `PERIMETR_RELEASE_SIGNING_KEY`, an existing RSA private key of at
