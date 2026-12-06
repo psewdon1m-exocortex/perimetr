@@ -75,7 +75,7 @@ image in an isolated database, apply migration `0007` and export v4. To roll bac
 the removal itself, restore the saved pre-migration database with its old image;
 an empty-table downgrade cannot reconstruct deleted agent records.
 
-## Updater recovery
+## Servitor recovery
 
 The pre-update ZIP uses the full snapshot format of the installed source version.
 Keep those original bytes for rollback through that matching image. Save completes only after the file

@@ -36,7 +36,7 @@ Production Compose uses UID/GID 10001, dropped capabilities, read-only applicati
 root, bounded tmpfs, private state/database volumes and bounded Docker logs. A
 one-shot volume initializer only changes the owned state volume. PostgreSQL is
 private; its read-only volume mount lets Disk report the actual data filesystem's
-available capacity. The shared Updater Unix socket uses its assigned group; there
+available capacity. The shared Servitor Unix socket uses its assigned group; there
 is no Docker socket in the API. Run a single API worker.
 
 After local health reports the exact installed version, configure host Nginx with
@@ -57,7 +57,7 @@ Before production activation, record externally observed DNS/TLS/HTTPS, canonica
 host rejection, login/logout and rotation, anonymous list/detail/image/JS denial,
 no-store/robots headers, blocked probes and no publicly reachable database/helper.
 Verify host reboot, writable state/volume ownership, bounded storage, the real
-Kernel/Volt credential scope, the installed Updater protocol and a saved-copy
+Kernel/Volt credential scope, the installed Servitor protocol and a saved-copy
 update/rollback. Exercise PostgreSQL recovery and device reconnection with escrow.
 These host-specific observations are not implied by unit or browser mocks.
 

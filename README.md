@@ -36,8 +36,8 @@ being written to separate restricted secret storage; APIs never return that toke
 After changing this connection, run `sudo perimetr-install sync-kernel` on the
 host before updating. This command changes only this service's Kernel fields.
 
-Updates use host Updater protocol 2. The interface opens immediately, reports
-the Perimetr version and local Updater reachability, downloads a full ZIP and starts
+Updates use host Servitor protocol 2. The interface opens immediately, reports
+the Perimetr version and local Servitor reachability, downloads a full ZIP and starts
 installation from the same action. Request identity survives page reload; the UI
 looks up the existing scoped job before retrying. Closing the dialog does not
 cancel installation. Rollback requires the original saved ZIP.
@@ -88,7 +88,7 @@ health and coarse robots policy are public/non-indexable. Protected assets inher
 authentication; all responses are private/no-store and noindex. A version-only
 health response is intentional, not a concealed route. Device endpoints use
 independent enrollment tokens, device signatures or Pod credentials; the internal
-restore endpoint requires the scoped Updater credential.
+restore endpoint requires the scoped Servitor credential.
 
 Only the API's loopback port is published in production; PostgreSQL has no host
 port. Host Nginx owns HTTPS/DNS/certificates. The application receives no Docker
@@ -103,7 +103,7 @@ Pod runtime downloads retain signature, checksum, version and identity pinning;
 Server Agent Node management has been removed: no registry, enrollment, server
 commands, approvals, callbacks or controller signing identity remain in the
 application. Migration `0007` removes their tables without contacting remote
-servers. Pods and the scoped host Updater integration remain available. See
+servers. Pods and the scoped host Servitor integration remain available. See
 [migration and recovery](docs/recovery.md) before upgrading an existing database.
 
 ## Verification and release
